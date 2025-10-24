@@ -1,0 +1,1021 @@
+<div id="veloudos-business-card">
+    <!-- Business Card Toggle -->
+    <div id="business-card-toggle">
+        <img src="http://veloudos.eu/wp-content/uploads/2025/05/VELOUDOS-IOANNIS.jpg" alt="Γιάννης Βελούδος" id="toggle-photo">
+    </div>
+
+    <!-- Business Card Window -->
+    <div id="business-card-window">
+        <div id="business-card-header">
+            <div id="profile-section">
+                <img src="http://veloudos.eu/wp-content/uploads/2025/05/VELOUDOS-IOANNIS.jpg" alt="Γιάννης Βελούδος" id="profile-photo">
+                <div id="profile-info">
+                    <h3>Γιάννης Βελούδος</h3>
+                    <p>Key Account Manager</p>
+                    <p class="company">DOUSIS MEDIA GROUP</p>
+                </div>
+            </div>
+            <span id="close-business-card">×</span>
+        </div>
+        
+        <div id="business-card-content">
+            <!-- Contact Information -->
+            <div class="contact-section">
+                <div class="section-header">
+                    <h4>📞 Επικοινωνία</h4>
+                    <button class="download-vcard" onclick="downloadVCard()">
+                        📥 vCard
+                    </button>
+                </div>
+                <div class="contact-item" onclick="copyToClipboard('iveloudos@dousiscom.gr', 'Email')">
+                    <span class="icon">📧</span>
+                    <span class="text">iveloudos@dousiscom.gr</span>
+                    <span class="copy-icon">⎘</span>
+                </div>
+                <div class="contact-item" onclick="callPhone('+306936984720')">
+                    <span class="icon">📱</span>
+                    <span class="text">+30 693 698 4720</span>
+                    <span class="action-icon">📞</span>
+                </div>
+                <div class="contact-item" onclick="callPhone('+302106858180')">
+                    <span class="icon">🏢</span>
+                    <span class="text">+30 210 685 8190 (εσωτ. 412)</span>
+                    <span class="action-icon">📞</span>
+                </div>
+                <div class="contact-item" onclick="openMaps()">
+                    <span class="icon">📍</span>
+                    <span class="text">Παύλος Μπακογιάννη 34, Μεταμόρφωση</span>
+                    <span class="action-icon">🗺️</span>
+                </div>
+            </div>
+
+            <!-- Social Media Links -->
+            <div class="social-section">
+                <h4>🌐 Social Media</h4>
+                <div class="social-buttons">
+                    <button class="social-btn instagram" onclick="window.open('https://www.instagram.com/veloudos/', '_blank')">
+                        <span>📷</span>
+                        Instagram
+                    </button>
+                    <button class="social-btn facebook" onclick="window.open('https://www.facebook.com/yannisveloudos?locale=el_GR', '_blank')">
+                        <span>👥</span>
+                        Facebook
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Save Actions -->
+            <div class="save-section">
+                <h4>💾 Αποθήκευση Στοιχείων</h4>
+                <div class="save-buttons">
+                    <button class="save-btn" onclick="saveContact()">
+                        <span>👤</span>
+                        Αποθήκευση Επαφής
+                    </button>
+                    <button class="save-btn" onclick="saveToPhone()">
+                        <span>📱</span>
+                        Στο Κινητό
+                    </button>
+                    <button class="save-btn" onclick="shareContact()">
+                        <span>↗️</span>
+                        Κοινοποίηση
+                    </button>
+                    <button class="save-btn" onclick="downloadVCard()">
+                        <span>📄</span>
+                        vCard File
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="actions-section">
+                <h4>🚀 Γρήγορες Ενέργειες</h4>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="showMediaOptions()">
+                        📺 Media Ομίλου
+                    </button>
+                    <button class="action-btn" onclick="showSocialMediaOptions()">
+                        📱 Social Media
+                    </button>
+                    <button class="action-btn" onclick="startLeadForm()">
+                        📋 Ζήτηση Προσφοράς
+                    </button>
+                    <button class="action-btn" onclick="scheduleMeeting()">
+                        🗓️ Ραντεβού
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Badge -->
+            <div class="stats-badge">
+                <div class="stat-item">
+                    <span class="stat-number">3M+</span>
+                    <span class="stat-label">Followers</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">400K</span>
+                    <span class="stat-label">TV Audience</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">48K</span>
+                    <span class="stat-label">Print Copies</span>
+                </div>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages-area" style="display: none;">
+                <div id="business-chat-messages"></div>
+                <div id="business-quick-buttons"></div>
+                <div id="business-input-container" style="display: none;">
+                    <input type="text" id="business-user-input" placeholder="Γράψτε το μήνυμά σας...">
+                    <button id="business-send-btn">▶</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+#veloudos-business-card {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 10000;
+    font-family: 'Arial', sans-serif;
+}
+
+/* Toggle Button with Photo */
+#business-card-toggle {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+    overflow: hidden;
+    border: 3px solid white;
+}
+
+#toggle-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+#business-card-toggle:hover {
+    background: linear-gradient(135deg, #34495e, #2980b9);
+    transform: scale(1.1);
+}
+
+#business-card-toggle:hover #toggle-photo {
+    transform: scale(1.1);
+}
+
+/* Business Card Window */
+#business-card-window {
+    position: absolute;
+    bottom: 70px;
+    right: 0;
+    width: 400px;
+    height: 650px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid #e3f2fd;
+}
+
+#business-card-header {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    padding: 20px;
+    position: relative;
+}
+
+#profile-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#profile-photo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover;
+}
+
+#profile-info h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+#profile-info p {
+    margin: 2px 0;
+    font-size: 13px;
+    opacity: 0.9;
+}
+
+.company {
+    font-weight: bold;
+    font-size: 12px !important;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    display: inline-block;
+}
+
+#close-business-card {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    cursor: pointer;
+    font-size: 24px;
+    opacity: 0.8;
+}
+
+#close-business-card:hover {
+    opacity: 1;
+}
+
+#business-card-content {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8f9fa;
+}
+
+/* Contact Section */
+.contact-section {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.section-header h4 {
+    margin: 0;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+.download-vcard {
+    background: #27ae60;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.3s;
+}
+
+.download-vcard:hover {
+    background: #219653;
+    transform: scale(1.05);
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: 1px solid #f0f0f0;
+}
+
+.contact-item:hover {
+    background: #f8f9fa;
+    border-color: #3498db;
+    transform: translateX(5px);
+}
+
+.contact-item .icon {
+    font-size: 14px;
+    width: 20px;
+    text-align: center;
+}
+
+.contact-item .text {
+    font-size: 13px;
+    color: #555;
+    flex: 1;
+}
+
+.copy-icon, .action-icon {
+    font-size: 12px;
+    opacity: 0.6;
+    transition: opacity 0.3s;
+}
+
+.contact-item:hover .copy-icon,
+.contact-item:hover .action-icon {
+    opacity: 1;
+}
+
+/* Social Media Section */
+.social-section {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.social-section h4 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+.social-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.social-btn {
+    border: none;
+    padding: 10px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.3s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: white;
+}
+
+.social-btn.instagram {
+    background: linear-gradient(135deg, #E1306C, #C13584);
+}
+
+.social-btn.facebook {
+    background: linear-gradient(135deg, #4267B2, #365899);
+}
+
+.social-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.social-btn span {
+    font-size: 16px;
+}
+
+/* Save Section */
+.save-section {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.save-section h4 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+.save-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.save-btn {
+    background: linear-gradient(135deg, #9b59b6, #8e44ad);
+    color: white;
+    border: none;
+    padding: 10px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 11px;
+    transition: all 0.3s;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.save-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(155, 89, 182, 0.3);
+}
+
+.save-btn span {
+    font-size: 16px;
+}
+
+/* Actions Section */
+.actions-section {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.actions-section h4 {
+    margin: 0 0 15px 0;
+    color: #2c3e50;
+    font-size: 16px;
+}
+
+.action-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.action-btn {
+    background: linear-gradient(135deg, #3498db, #2980b9);
+    color: white;
+    border: none;
+    padding: 12px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+    text-align: center;
+}
+
+.action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+}
+
+.stats-badge {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    color: white;
+    padding: 15px;
+    border-radius: 15px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(230, 126, 34, 0.3);
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-number {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 10px;
+    opacity: 0.9;
+}
+
+/* Chat Messages Area */
+#chat-messages-area {
+    margin-top: 20px;
+}
+
+#business-chat-messages {
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 15px;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.business-message {
+    margin-bottom: 10px;
+    padding: 10px 15px;
+    border-radius: 18px;
+    max-width: 80%;
+    word-wrap: break-word;
+    font-size: 13px;
+}
+
+.business-bot-message {
+    background: #e3f2fd;
+    border-bottom-left-radius: 5px;
+    align-self: flex-start;
+}
+
+.business-user-message {
+    background: #007bff;
+    color: white;
+    border-bottom-right-radius: 5px;
+    margin-left: auto;
+}
+
+.business-quick-btn {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 11px;
+    margin: 2px;
+    transition: background 0.3s;
+}
+
+.business-quick-btn:hover {
+    background: #2980b9;
+}
+
+#business-input-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+#business-user-input {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    font-size: 13px;
+}
+
+#business-send-btn {
+    background: #2c3e50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+/* Toast Notifications */
+.toast {
+    position: fixed;
+    bottom: 100px;
+    right: 30px;
+    background: #27ae60;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 10001;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    #business-card-window {
+        width: 340px;
+        right: -10px;
+        height: 600px;
+    }
+    
+    .action-buttons,
+    .save-buttons,
+    .social-buttons {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+// Business Card Data with your information
+const businessData = {
+    name: "Γιάννης Βελούδος",
+    title: "Key Account Manager",
+    company: "DOUSIS MEDIA GROUP",
+    email: "iveloudos@dousiscom.gr",
+    phone: "+306936984720",
+    phoneDisplay: "+30 693 698 4720",
+    officePhone: "+302106858180",
+    officePhoneDisplay: "+30 210 685 8190 (εσωτ. 412)",
+    address: "Παύλος Μπακογιάννη 34, Μεταμόρφωση",
+    photo: "http://veloudos.eu/wp-content/uploads/2025/05/VELOUDOS-IOANNIS.jpg",
+    website: "https://veloudos.eu",
+    instagram: "https://www.instagram.com/veloudos/",
+    facebook: "https://www.facebook.com/yannisveloudos?locale=el_GR"
+};
+
+// Utility Functions
+function showToast(message, duration = 3000) {
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    
+    setTimeout(() => {
+        toast.remove();
+    }, duration);
+}
+
+function copyToClipboard(text, type) {
+    navigator.clipboard.writeText(text).then(() => {
+        showToast(`✅ ${type} αντιγράφηκε!`);
+    }).catch(() => {
+        const textArea = document.createElement('textarea');
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textArea);
+        showToast(`✅ ${type} αντιγράφηκε!`);
+    });
+}
+
+function callPhone(phoneNumber) {
+    window.location.href = `tel:${phoneNumber}`;
+}
+
+function openMaps() {
+    const address = encodeURIComponent(businessData.address);
+    window.open(`https://maps.google.com/?q=${address}`, '_blank');
+}
+
+// vCard Generation and Download
+function downloadVCard() {
+    const vCardData = `BEGIN:VCARD
+VERSION:3.0
+FN:${businessData.name}
+TITLE:${businessData.title}
+ORG:${businessData.company}
+EMAIL:${businessData.email}
+TEL;TYPE=CELL:${businessData.phone}
+TEL;TYPE=WORK:${businessData.officePhone}
+ADR:;;${businessData.address};;;
+URL:${businessData.website}
+NOTE:Key Account Manager - DOUSIS MEDIA GROUP
+END:VCARD`;
+
+    const blob = new Blob([vCardData], { type: 'text/vcard' });
+    const url = window.URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${businessData.name}.vcf`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
+    
+    showToast('📥 vCard downloaded!');
+}
+
+function saveContact() {
+    if (navigator.share) {
+        navigator.share({
+            title: businessData.name,
+            text: `Contact: ${businessData.name} - ${businessData.title}`,
+            url: businessData.website
+        }).then(() => {
+            showToast('✅ Επαφή κοινοποιήθηκε!');
+        });
+    } else {
+        downloadVCard();
+    }
+}
+
+function saveToPhone() {
+    downloadVCard();
+    showToast('📱 Αποθηκεύστε το vCard στο κινητό σας');
+}
+
+function shareContact() {
+    const shareText = `${businessData.name}\n${businessData.title}\n${businessData.company}\n📧 ${businessData.email}\n📱 ${businessData.phoneDisplay}\n🏢 ${businessData.officePhoneDisplay}\n🌐 ${businessData.website}`;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: `Επαφή - ${businessData.name}`,
+            text: shareText,
+            url: businessData.website
+        });
+    } else if (navigator.clipboard) {
+        copyToClipboard(shareText, 'Στοιχεία επικοινωνίας');
+    } else {
+        downloadVCard();
+    }
+}
+
+function scheduleMeeting() {
+    const subject = encodeURIComponent('Ραντεβού - DOUSIS MEDIA GROUP');
+    const body = encodeURIComponent(`Γεια σας κ. Βελούδε,\n\nΘα ήθελα να κανονίσουμε μια συνάντηση για να συζητήσουμε τις δυνατότητες προβολής.\n\nΜε εκτίμηση,`);
+    window.location.href = `mailto:${businessData.email}?subject=${subject}&body=${body}`;
+}
+
+// Initialize Business Card
+document.addEventListener('DOMContentLoaded', function() {
+    const businessCardToggle = document.getElementById('business-card-toggle');
+    const businessCardWindow = document.getElementById('business-card-window');
+    const closeBusinessCard = document.getElementById('close-business-card');
+
+    // Update business card with personal data
+    document.getElementById('profile-info').querySelector('h3').textContent = businessData.name;
+    document.getElementById('profile-info').querySelectorAll('p')[0].textContent = businessData.title;
+    document.getElementById('profile-info').querySelector('.company').textContent = businessData.company;
+    document.getElementById('profile-photo').src = businessData.photo;
+    document.getElementById('toggle-photo').src = businessData.photo;
+
+    // Update contact information
+    const contactItems = document.querySelectorAll('.contact-item .text');
+    contactItems[0].textContent = businessData.email;
+    contactItems[1].textContent = businessData.phoneDisplay;
+    contactItems[2].textContent = businessData.officePhoneDisplay;
+    contactItems[3].textContent = businessData.address;
+
+    // Toggle Business Card
+    businessCardToggle.addEventListener('click', function() {
+        businessCardWindow.style.display = 'flex';
+    });
+
+    closeBusinessCard.addEventListener('click', function() {
+        businessCardWindow.style.display = 'none';
+        hideChatArea();
+    });
+
+    // Initialize chat functionality
+    initBusinessChat();
+});
+
+// Chat functionality with complete media information
+function initBusinessChat() {
+    const userInput = document.getElementById('business-user-input');
+    const sendBtn = document.getElementById('business-send-btn');
+    const chatMessages = document.getElementById('business-chat-messages');
+    const quickButtons = document.getElementById('business-quick-buttons');
+    const inputContainer = document.getElementById('business-input-container');
+
+    let currentStep = 'welcome';
+    let leadData = {};
+
+    // Media Information Database
+    const mediaInfo = {
+        'ΕΙΚΟΝΕΣ': {
+            title: 'ΕΙΚΟΝΕΣ με τον Τάσο Δούση',
+            description: 'Ταξιδιωτική εκπομπή - Open TV, Κυριακή 17:45',
+            stats: '• 400.000 τηλεθεατές/επεισόδιο\n• 2.000.000 μηνιαίοι τηλεθεατές\n• YouTube: 29ΕΚ+ προβολές\n• Social: 1.7ΕΚ+ followers',
+            demographics: 'Γυναίκες 60%, Άνδρες 40%, Ηλικίες 25-54'
+        },
+        'HAPPY HOURS': {
+            title: 'HAPPY HOURS',
+            description: 'Lifestyle εκπομπή - Open TV, Σάββατο 17:45',
+            stats: '• Διάρκεια: 45 λεπτά\n• 8-14 θεματικές ενότητες\n• Οικογενειακό κοινό',
+            demographics: 'Οικογένειες, lifestyle enthusiasts'
+        },
+        'YOUWEEKLY': {
+            title: 'YOUWEEKLY.gr',
+            description: 'No1 γυναικείο lifestyle site',
+            stats: '• 2.6ΕΚ+ μοναδικοί επισκέπτες/μήνα\n• 223Κ Instagram followers\n• YOU TV video content',
+            demographics: 'Γυναίκες 18-45 ετών'
+        },
+        'ATHENS MAGAZINE': {
+            title: 'ATHENS MAGAZINE.gr',
+            description: 'Πολιτισμός & Τέχνες',
+            stats: '• 2.7ΕΚ+ μοναδικοί επισκέπτες/μήνα\n• 133Κ Instagram followers',
+            demographics: 'Εκλεκτικό, μορφωμένο κοινό'
+        },
+        'TRAVELSTYLE': {
+            title: 'TRAVELSTYLE.gr',
+            description: 'Ειδήσεις & Προτάσεις Ταξιδιών',
+            stats: '• 283Κ+ μοναδικοί επισκέπτες/μήνα\n• 88.7Κ Instagram followers',
+            demographics: 'Ταξιδιώτες 25-64 ετών'
+        },
+        'TV24': {
+            title: 'TV24',
+            description: 'Τηλεοπτικό περιοδικό',
+            stats: '• 24.000 αντίτυπα/εβδομάδα\n• 2.5ΕΚ+ pageviews/μήνα online\n• Ολόσελιδες & ημισέλιδες διαφημίσεις',
+            demographics: 'Ευρεία τηλεοπτική απήχηση'
+        },
+        'TV ΣΙΡΙΑΛ': {
+            title: 'TV ΣΙΡΙΑΛ',
+            description: 'Τηλεοπτικό περιοδικό σειρών',
+            stats: '• 24.000 αντίτυπα/εβδομάδα\n• 1.5ΕΚ+ pageviews/μήνα online\n• Ειδικές θέσεις & αφιερώματα',
+            demographics: 'Λάτρεις τηλεοπτικών σειρών'
+        }
+    };
+
+    const socialMediaInfo = {
+        'ΣΥΝΟΛΟ': {
+            stats: '**ΣΥΝΟΛΙΚΟ REACH: 3.027.155+ FOLLOWERS**\n\n• 1.852.864 Instagram\n• 822.851 Facebook\n• 351.440 TikTok\n• 202.000 YouTube\n• 29.6ΕΚ+ YouTube Views',
+            platforms: {
+                'Τάσος Δούσης': '734Κ IG, 300-650K engagement',
+                'ΕΙΚΟΝΕΣ TV': '468Κ IG, 250K engagement', 
+                'YOUWEEKLY': '223Κ IG, 2.6ΕΚ visitors',
+                'ATHENS MAGAZINE': '133Κ IG, 2.7ΕΚ visitors',
+                'TRAVELSTYLE': '88.7Κ IG, 283Κ visitors'
+            }
+        }
+    };
+
+    function sendMessage() {
+        const message = userInput.value.trim();
+        if (message) {
+            addBusinessMessage(message, 'user');
+            userInput.value = '';
+            handleBusinessResponse(message);
+        }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    userInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') sendMessage();
+    });
+
+    function addBusinessMessage(text, sender) {
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `business-message business-${sender}-message`;
+        messageDiv.textContent = text;
+        chatMessages.appendChild(messageDiv);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function showBusinessQuickButtons(buttons) {
+        quickButtons.innerHTML = '';
+        buttons.forEach(button => {
+            const btn = document.createElement('button');
+            btn.className = 'business-quick-btn';
+            btn.textContent = button.text;
+            btn.onclick = button.action;
+            quickButtons.appendChild(btn);
+        });
+    }
+
+    // Global functions for action buttons
+    window.showMediaOptions = function() {
+        showChatArea();
+        addBusinessMessage('📺 **MEDIA ΟΜΙΛΟΥ - DOUSIS COM**\n\nΕπιλέξτε media για λεπτομέρειες:', 'bot');
+        showBusinessQuickButtons([
+            { text: 'ΕΙΚΟΝΕΣ (Ταξίδια)', action: () => showMediaDetails('ΕΙΚΟΝΕΣ') },
+            { text: 'HAPPY HOURS (Lifestyle)', action: () => showMediaDetails('HAPPY HOURS') },
+            { text: 'YOUWEEKLY.gr', action: () => showMediaDetails('YOUWEEKLY') },
+            { text: 'ATHENS MAGAZINE.gr', action: () => showMediaDetails('ATHENS MAGAZINE') },
+            { text: 'TRAVELSTYLE.gr', action: () => showMediaDetails('TRAVELSTYLE') },
+            { text: 'TV24 & TV ΣΙΡΙΑΛ', action: () => showPrintMedia() },
+            { text: '📋 Προσφορά', action: () => window.startLeadForm() },
+            { text: '❌ Κλείσιμο', action: () => hideChatArea() }
+        ]);
+    };
+
+    window.showSocialMediaOptions = function() {
+        showChatArea();
+        addBusinessMessage('📱 **SOCIAL MEDIA ΠΡΟΒΟΛΗ**\n\nΣυνολικό Reach: **3.027.155+ Followers**\n\nΕπιλέξτε για λεπτομέρειες:', 'bot');
+        showBusinessQuickButtons([
+            { text: '👨 Τάσος Δούσης', action: () => showSocialDetails('Τάσος Δούσης') },
+            { text: '📺 ΕΙΚΟΝΕΣ TV', action: () => showSocialDetails('ΕΙΚΟΝΕΣ TV') },
+            { text: '👩 YOUWEEKLY', action: () => showSocialDetails('YOUWEEKLY') },
+            { text: '📊 Σύνολο Social', action: () => showAllSocial() },
+            { text: '📋 Προσφορά', action: () => window.startLeadForm() },
+            { text: '❌ Κλείσιμο', action: () => hideChatArea() }
+        ]);
+    };
+
+    function showMediaDetails(media) {
+        const info = mediaInfo[media];
+        const message = `**${info.title}**\n\n${info.description}\n\n📊 **Στατιστικά:**\n${info.stats}\n\n🎯 **Κοινό:**\n${info.demographics}`;
+        addBusinessMessage(message, 'bot');
+        showBusinessQuickButtons([
+            { text: '📋 Προσφορά', action: () => window.startLeadForm() },
+            { text: '📺 Άλλα Media', action: () => window.showMediaOptions() },
+            { text: '❌ Κλείσιμο', action: () => hideChatArea() }
+        ]);
+    }
+
+    function showPrintMedia() {
+        const message = `📰 **ΤΗΛΕΟΠΤΙΚΑ ΠΕΡΙΟΔΙΚΑ**\n\n**TV24 & TV ΣΙΡΙΑΛ**\n• 24.000 αντίτυπα το καθένα\n• Σύνολο: 48.000 σπίτια/εβδομάδα\n• Online: 4ΕΚ+ pageviews/μήνα\n\n**Διαφημιστικές Καταχωρήσεις:**\n• Ολόσελιδες & Ημισέλιδες\n• Προνομιακές Θέσεις:\n  - Οπισθόφυλλο\n  - Εσωτερική Εξωφύλλου\n  - Ειδικές Θέσεις Εντός Κειμένου`;
+        addBusinessMessage(message, 'bot');
+        showBusinessQuickButtons([
+            { text: '📋 Προσφορά', action: () => window.startLeadForm() },
+            { text: '📺 Ηλεκτρονικά Media', action: () => window.showMediaOptions() },
+            { text: '❌ Κλείσιμο', action: () => hideChatArea() }
+        ]);
+    }
+
+    function showSocialDetails(platform) {
+        const social = socialMediaInfo['ΣΥΝΟΛΟ'].platforms[platform];
+        const message = `**${platform.toUpperCase()}**\n\n${social}\n\n💡 **Προβολή:** Posts, Stories, Reels, Video Content`;
+        addBusinessMessage(message, 'bot');
+        showBusinessQuickButtons([
+            { text: '📋 Προσφορά', action: () => window.startLeadForm() },
+            { text: '📱 Άλλα Social', action: () => window.showSocialMediaOptions() },
+            { text: '❌ Κλείσιμο', action: () => hideChatArea() }
+        ]);
+    }
+
+    function showAllSocial() {
+        const message = `**ΣΥΝΟΛΙΚΟ SOCIAL MEDIA REACH**\n\n📊 ${socialMediaInfo['ΣΥΝΟΛΟ'].stats}\n\n**Κορυφαίοι Λογαριασμοί:**\n• @tasosdousis: 734Κ IG\n• @eikonesbytasosdousis: 468Κ IG\n• @youweekly.gr: 223Κ IG\n• @athensmagazine.gr: 133Κ IG\n• @travelstyle.gr: 88.7Κ IG`;
+        addBusinessMessage(message, 'bot');
+        showBusinessQuickButtons([
+            { text: '📋 Social Package', action: () => window.startLeadForm() },
+            { text: '📱 Ατομικές Πλατφόρμες', action: () => window.showSocialMediaOptions() },
+            { text: '❌ Κλείσιμο', action: () => hideChatArea() }
+        ]);
+    }
+
+    window.startLeadForm = function() {
+        showChatArea();
+        currentStep = 'lead_form';
+        leadData = {};
+        addBusinessMessage('📋 **ΑΙΤΗΜΑ ΠΡΟΣΦΟΡΑΣ**\n\nΓια να σας ετοιμάσω μια προσφορά, χρειάζομαι λίγες πληροφορίες.\n\nΠώς σας λένε;', 'bot');
+        inputContainer.style.display = 'flex';
+        userInput.focus();
+        quickButtons.innerHTML = '';
+    };
+
+    function handleBusinessResponse(response) {
+        if (currentStep === 'lead_form') {
+            handleLeadForm(response);
+        }
+    }
+
+    function handleLeadForm(response) {
+        if (!leadData.name) {
+            leadData.name = response;
+            addBusinessMessage(`Ευχαριστώ, ${response}! Ποια είναι η εταιρεία σας;`, 'bot');
+        } else if (!leadData.company) {
+            leadData.company = response;
+            addBusinessMessage(`Ποιο είναι το email σας;`, 'bot');
+        } else if (!leadData.email) {
+            leadData.email = response;
+            completeLeadForm();
+        }
+    }
+
+    function completeLeadForm() {
+        addBusinessMessage(`✅ **ΕΥΧΑΡΙΣΤΟΥΜΕ, ${leadData.name.toUpperCase()}!**\n\nΟ Key Account Manager, Γιάννης Βελούδος, θα επικοινωνήσει μαζί σας στο ${leadData.email} μέσα στην επόμενη εργάσιμη ημέρα για να συζητήσετε τη προσφορά σας.`, 'bot');
+        
+        // Log lead data (in real implementation, send to server)
+        console.log('New Lead:', leadData);
+        
+        showBusinessQuickButtons([
+            { text: '📞 Καλέστε Τώρα', action: () => callPhone(businessData.phone) },
+            { text: '📧 Στείλτε Email', action: () => window.location.href = `mailto:${businessData.email}?subject=Προσφορά&body=Γεια σας κ. Βελούδε,` },
+            { text: '✅ ΟΚ', action: () => hideChatArea() }
+        ]);
+        inputContainer.style.display = 'none';
+        currentStep = 'welcome';
+    }
+
+    function showChatArea() {
+        document.getElementById('chat-messages-area').style.display = 'block';
+        document.getElementById('business-card-content').scrollTop = document.getElementById('business-card-content').scrollHeight;
+    }
+
+    function hideChatArea() {
+        document.getElementById('chat-messages-area').style.display = 'none';
+        document.getElementById('business-chat-messages').innerHTML = '';
+        document.getElementById('business-quick-buttons').innerHTML = '';
+        document.getElementById('business-input-container').style.display = 'none';
+        currentStep = 'welcome';
+    }
+}
+
+// Make functions global for HTML onclick attributes
+window.downloadVCard = downloadVCard;
+window.copyToClipboard = copyToClipboard;
+window.callPhone = callPhone;
+window.openMaps = openMaps;
+window.saveContact = saveContact;
+window.saveToPhone = saveToPhone;
+window.shareContact = shareContact;
+window.scheduleMeeting = scheduleMeeting;
+window.showMediaOptions = showMediaOptions;
+window.showSocialMediaOptions = showSocialMediaOptions;
+window.startLeadForm = startLeadForm;
+</script>
+</script>
